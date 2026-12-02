@@ -1,3 +1,4 @@
+
 package com.su.Web.Config;
 
 import java.util.List;
@@ -123,9 +124,10 @@ public class SecurityConfig {
             "http://localhost:5174",
             "http://localhost:5175",
             "http://localhost:5176",
-            "https://*.up.railway.app"
+            "https://*.up.railway.app",
+            "https://product-management-ecommerce-system.vercel.app",
+            "https://*.vercel.app"
         ));
-
         configuration.setAllowedMethods(List.of(
             "GET",
             "POST",

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import productService from '../services/productService'
 import Checkout from './Checkout'
@@ -35,7 +34,15 @@ function CustomerCatalogue() {
     }
   }
 
-  const categories = ['All', 'Smartphones', 'Laptops', 'Tablets']
+  // Generate categories dynamically from available products
+  const categories = [
+    'All',
+    ...new Set(
+      products
+        .map((product) => product.category?.trim())
+        .filter(Boolean)
+    ),
+  ]
 
   // Add product to cart
   const handleAddToCart = (product) => {
@@ -143,7 +150,7 @@ function CustomerCatalogue() {
 
     const matchesCategory =
       selectedCategory === 'All' ||
-      product.category === selectedCategory
+      product.category?.trim() === selectedCategory
 
     return matchesSearch && matchesCategory
   })
@@ -156,7 +163,7 @@ function CustomerCatalogue() {
           <h2>Order Placed Successfully!</h2>
 
           <p>
-            Your order ID is:{' '}
+            Your order ID:{' '}
             <strong>{orderConfirmation.orderId}</strong>
           </p>
 
@@ -204,6 +211,7 @@ function CustomerCatalogue() {
       {/* Catalogue Header */}
       <div className="catalogue-header">
         <h1>Shop Our Products</h1>
+
         <p>
           Explore our available products and find what you need.
         </p>
@@ -379,7 +387,10 @@ function CustomerCatalogue() {
                       }}
                     />
                   ) : (
-                    <span role="img" aria-label="Product placeholder">
+                    <span
+                      role="img"
+                      aria-label="Product placeholder"
+                    >
                       📦
                     </span>
                   )}
@@ -486,4 +497,3 @@ function CustomerCatalogue() {
 }
 
 export default CustomerCatalogue
-
