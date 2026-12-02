@@ -1,5 +1,17 @@
 # Product Management & E-Commerce System
 
+## 🌐 Live Demo
+
+**[Open the Live Storefront](https://product-management-ecommerce-system.vercel.app/)**
+
+**[GitHub Repository](https://github.com/gannu9/product-management-ecommerce-system)**
+
+Backend API: https://product-management-ecommerce-system-production.up.railway.app
+
+Browse products, search the catalogue, add items to the cart, and try the checkout flow.
+
+Admin dashboard access is restricted to authorized admin credentials.
+
 A full-stack product management and e-commerce application built with **Spring Boot, React, and MySQL**. The system provides an admin dashboard for managing products and inventory, along with a customer catalogue and Cash on Delivery (COD) checkout.
 
 ## Features
