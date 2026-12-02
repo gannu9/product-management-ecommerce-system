@@ -115,40 +115,47 @@ public class SecurityConfig {
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new CorsConfiguration();
+    CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOriginPatterns(List.of(
-            "http://localhost:5173",
-            "http://localhost:5174",
-            "http://localhost:5175",
-            "http://localhost:5176",
-            "https://*.up.railway.app",
-            "https://product-management-ecommerce-system.vercel.app",
-            "https://*.vercel.app"
-        ));
-        configuration.setAllowedMethods(List.of(
-            "GET",
-            "POST",
-            "PUT",
-            "PATCH",
-            "DELETE",
-            "OPTIONS"
-        ));
+    configuration.setAllowedOriginPatterns(List.of(
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5175",
+        "http://localhost:5176",
 
-        configuration.setAllowedHeaders(List.of(
-            "Authorization",
-            "Content-Type"
-        ));
+        // Your deployed Vercel website
+        "https://product-management-ecommerce-system.vercel.app",
 
-        configuration.setAllowCredentials(false);
+        // Vercel preview deployments
+        "https://*.vercel.app",
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+        // Railway
+        "https://*.up.railway.app"
+    ));
 
-        source.registerCorsConfiguration("/**", configuration);
+    configuration.setAllowedMethods(List.of(
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ));
 
-        return source;
-    }
+    configuration.setAllowedHeaders(List.of(
+        "Authorization",
+        "Content-Type"
+    ));
+
+    configuration.setAllowCredentials(false);
+
+    UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+    source.registerCorsConfiguration("/**", configuration);
+
+    return source;
+}
 }
