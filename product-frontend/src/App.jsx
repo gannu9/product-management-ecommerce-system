@@ -14,7 +14,9 @@ import productService, {
 } from './services/productService'
 
 function App() {
-  const [activeView, setActiveView] = useState('dashboard')
+  const [activeView, setActiveView] = useState(
+    window.location.pathname === '/admin' ? 'dashboard' : 'catalogue'
+  )
 
   // Admin authentication states
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
@@ -253,6 +255,11 @@ function App() {
     )
   })
 
+  // Public customer catalogue: no admin login required
+  if (!isAdminLoggedIn && activeView === 'catalogue') {
+    return <CustomerCatalogue />
+  }
+
   // Show admin login before rendering the admin panel
   if (!isAdminLoggedIn) {
     return (
@@ -466,5 +473,3 @@ function App() {
 }
 
 export default App
-
-
