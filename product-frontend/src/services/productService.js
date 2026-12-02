@@ -70,8 +70,7 @@ const productService = {
   // Public products
   getAllProducts: () => API.get(''),
 
-  getCustomerCatalogue: () =>
-    axios.get(`${BASE_URL}/customer/products`),
+  getCustomerCatalogue: () => API.get(''),
 
   getProductById: (id) => API.get(`/${id}`),
 
