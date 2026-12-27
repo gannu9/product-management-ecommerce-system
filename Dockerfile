@@ -1,17 +1,25 @@
-# Stage 1: Build Spring Boot application
 FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
+RUN mkdir -p /root/.m2 && \
+    printf '%s\n' \
+    '<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">' \
+    '  <mirrors>' \
+    '    <mirror>' \
+    '      <id>aliyun-central</id>' \
+    '      <mirrorOf>central</mirrorOf>' \
+    '      <url>https://maven.aliyun.com/repository/central</url>' \
+    '    </mirror>' \
+    '  </mirrors>' \
+    '</settings>' \
+    > /root/.m2/settings.xml
+
 COPY pom.xml .
-
-RUN mvn dependency:go-offline
-
 COPY src src
 
-RUN mvn clean package -DskipTests
+RUN mvn -B -ntp -Dmaven.wagon.http.retryHandler.count=5 clean package -DskipTests
 
-# Stage 2: Run application
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
