@@ -1,8 +1,7 @@
 
 import { useState } from 'react'
 
-const API_URL = 'https://product-management-ecommerce-system-production.up.railway.app/api/orders/checkout'
-
+const API_URL = 'https://product-management-ecommerce-system.onrender.com/api/orders/checkout'
 function Checkout({ cartItems, onBack, onOrderSuccess }) {
   const [form, setForm] = useState({
     customerName: '',

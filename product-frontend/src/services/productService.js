@@ -3,8 +3,7 @@ import axios from 'axios'
 
 // Deployed Railway backend URL
 const BASE_URL =
-  'https://product-management-ecommerce-system-production.up.railway.app'
-
+  'https://product-management-ecommerce-system.onrender.com'
 // Public product API
 const API = axios.create({
   baseURL: `${BASE_URL}/products`,
